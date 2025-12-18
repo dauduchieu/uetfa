@@ -1,0 +1,887 @@
+.ai-wrapper {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: #fff;
+    font-family: 'Inter', sans-serif;
+    z-index: 9999;
+}
+
+/* --- SIDEBAR --- */
+.ai-sidebar {
+    width: 280px;
+    background-color: #f9f9f9; 
+    border-right: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Hiệu ứng trượt mượt */
+    position: relative;
+    z-index: 20;
+    white-space: nowrap; /* Giữ nội dung không bị vỡ khi thu nhỏ */
+}
+
+.ai-sidebar.collapsed {
+    width: 0;
+    padding: 1.25rem 0; /* Giữ padding dọc, bỏ padding ngang */
+    overflow: hidden;
+    border: none;
+    opacity: 0;
+}
+
+/* Header Sidebar (Chứa New Chat + Toggle) */
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+}
+
+/* Nút Toggle (3 gạch) nằm trong Sidebar */
+.sidebar-toggle-btn {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 8px;
+    color: #4b5563;
+    transition: background 0.2s;
+    flex-shrink: 0;
+}
+.sidebar-toggle-btn:hover { background-color: #e5e7eb; }
+
+/* Nút New Chat */
+.new-chat-btn {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: #f3f4f6;
+    color: #1f2937;
+    border: 1px solid #e5e7eb;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    overflow: hidden;
+}
+.new-chat-btn:hover { 
+    background-color: #e5e7eb; 
+    border-color: #d1d5db;
+}
+
+/* Lịch sử chat */
+.sidebar-content {
+    flex-grow: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 3rem;
+    margin-bottom: 1rem;
+    /* Ẩn thanh cuộn nhưng vẫn cuộn được */
+    scrollbar-width: none; 
+}
+.sidebar-content::-webkit-scrollbar { display: none; }
+
+.history-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #6b7280;
+    margin-bottom: 1rem;
+    padding-left: 0.5rem;
+    text-transform: uppercase;
+}
+
+.history-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    color: #4b5563;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+    overflow: hidden; /* Quan trọng */
+    position: relative;
+    height: 40px; /* Cố định chiều cao để đồng đều */
+}
+
+.history-item:hover { background-color: #e5e7eb; }
+.history-item.active { background-color: #dbeafe; color: #1e40af; font-weight: 500; }
+
+/* Text Title: Tự động co giãn và 3 chấm */
+.text-truncate {
+    flex: 1;        /* Chiếm toàn bộ khoảng trống còn lại */
+    min-width: 0;   /* Cho phép thu nhỏ dưới kích thước nội dung (quan trọng cho flex) */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+}
+
+/* Icon Delete: Luôn nằm bên phải, không bị co */
+.delete-chat-icon {
+    flex-shrink: 0; /* Không cho phép bị ép nhỏ */
+    width: 20px;
+    height: 20px;
+    display: none; /* Ẩn mặc định */
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    color: #9ca3af;
+    font-size: 1.2rem;
+    line-height: 1;
+    margin-left: 4px;
+    transition: all 0.2s;
+}
+
+.history-item:hover .delete-chat-icon { 
+    display: flex; /* Hiện khi hover vào dòng chat */
+}
+
+.delete-chat-icon:hover {
+    background-color: #fee2e2;
+    color: #ef4444;
+}
+
+/* Sidebar Footer (Chứa nút Back) */
+.sidebar-footer {
+    margin-top: auto;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 1rem;
+}
+
+.back-to-forum-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px;
+    color: #4b5563;
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+}
+.back-to-forum-btn:hover {
+    background-color: #183254; 
+    color: #fff;
+    border-color: #183254;
+}
+
+/* --- MAIN AREA --- */
+.ai-main {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    position: relative;
+    height: 100vh;
+    max-width: 100%;
+}
+
+/* Nút Toggle Fixed (Hiện khi Sidebar đóng) */
+.toggle-fixed-btn {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 50; /* Thấp hơn modal */
+    background-color: #fff;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #4b5563;
+    transition: all 0.2s;
+}
+.toggle-fixed-btn:hover { background-color: #f9fafb; color: #1f2937; }
+
+/* --- CHAT AREA --- */
+.chat-scroll-area {
+    flex-grow: 1;
+    padding: 2rem 0; /* Padding trên dưới, trái phải để auto */
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    scroll-behavior: smooth;
+    padding-bottom: 2rem; /* Khoảng trống cuối cùng để không bị che bởi input */
+}
+
+/* Scrollbar đẹp hơn cho khung chat */
+.chat-scroll-area::-webkit-scrollbar { width: 6px; }
+.chat-scroll-area::-webkit-scrollbar-thumb { background-color: #d1d5db; border-radius: 3px; }
+.chat-scroll-area::-webkit-scrollbar-track { background-color: transparent; }
+
+/* Welcome Screen */
+.empty-chat-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #374151;
+    text-align: center;
+    animation: fadeIn 0.5s ease;
+}
+
+.empty-chat-logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%; /* Bo tròn logo welcome */
+    object-fit: cover;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.empty-chat-text {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+/* --- MESSAGES --- */
+
+.message-wrapper {
+    display: flex;
+    gap: 1.25rem;
+    max-width: 800px; /* Giới hạn độ rộng đoạn chat cho dễ đọc giống ChatGPT */
+    margin: 0 0 1.5rem 3rem; /* Căn giữa */
+    width: 90%; /* Trên mobile là 90%, desktop max 800px */
+    padding: 0 1rem;
+}
+
+/* Avatar Message - FIX BO TRÒN */
+.avatar-msg {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%; /* Bắt buộc tròn */
+    overflow: hidden;   /* Cắt phần thừa nếu ảnh vuông */
+    flex-shrink: 0;
+    border: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff;
+}
+
+.avatar-msg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Đảm bảo ảnh phủ kín hình tròn */
+}
+
+/* Avatar User (Chữ) */
+.avatar-msg.user-avt {
+    background-color: #f3f4f6;
+    color: #4b5563;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+}
+
+/* Message Content */
+.message-content {
+    flex-grow: 1;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #1f2937;
+    padding-top: 0.4rem; /* Căn dòng ngang hàng với mắt của avatar */
+}
+
+/* User Message Specifics */
+.message-wrapper.user {
+    /* User có thể để nền khác hoặc icon bên phải tùy thích, ở đây giữ style clean */
+}
+
+.message-wrapper.user .message-content {
+    /* Có thể làm đậm user hoặc style khác */
+    font-weight: 400;
+}
+
+/* AI Message Name */
+.ai-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 0.25rem;
+}
+
+/* File Link Style */
+.msg-file-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background-color: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #374151;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+    transition: all 0.2s;
+}
+.msg-file-link:hover {
+    background-color: #e5e7eb;
+    border-color: #d1d5db;
+}
+
+/* --- INPUT CONTAINER (ĐẸP HƠN) --- */
+.chat-input-container {
+    padding: 0 1rem 2rem 1rem;
+    background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,1) 20%);
+    position: relative;
+    max-width: 850px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.chat-input-box {
+    display: flex;
+    align-items: flex-end; /* Căn nút xuống đáy nếu input nhiều dòng */
+    gap: 8px;
+    background-color: #fff;
+    border: 1px solid #d1d5db; /* Viền mỏng tinh tế */
+    border-radius: 16px; /* Bo góc vừa phải */
+    padding: 10px 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08); /* Bóng đổ nổi lên */
+    transition: box-shadow 0.2s, border-color 0.2s;
+    position: relative;
+}
+
+.chat-input-box:focus-within {
+    border-color: #9ca3af;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+.chat-input-box input {
+    flex-grow: 1;
+    border: none;
+    background: transparent;
+    padding: 10px 5px;
+    font-size: 1rem;
+    outline: none;
+    color: #1f2937;
+    max-height: 200px;
+    overflow-y: auto;
+    font-family: inherit;
+}
+
+/* Buttons inside Input */
+.action-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+    margin-bottom: 2px; /* Căn chỉnh với text input */
+}
+
+.action-btn:hover {
+    background-color: #f3f4f6;
+    color: #1f2937;
+}
+
+.send-btn {
+    background-color: #183254; /* Màu chủ đạo xanh đậm */
+    color: white;
+}
+.send-btn:hover {
+    background-color: #1e3d66;
+    color: white;
+}
+.send-btn:disabled, 
+.send-btn.disabled {
+    background-color: #e5e7eb;
+    color: #9ca3af;
+    cursor: not-allowed;
+}
+
+/* Footer Text */
+.input-footer-text {
+    text-align: center;
+    font-size: 0.75rem;
+    color: #9ca3af;
+    margin-top: 10px;
+}
+
+/* File Preview Area (Floating above input) */
+.chat-file-preview {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 15px 15px 5px 15px; /* Padding dưới để tách khỏi input */
+    margin-bottom: 0;
+
+    overflow-x: auto; /* Cho phép cuộn ngang */
+    overflow-y: visible; /* QUAN TRỌNG: Không cắt phần nhô ra theo chiều dọc */
+    white-space: nowrap;
+    
+    scrollbar-width: thin;
+}
+
+.preview-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    background-color: #f9fafb;
+    overflow: hidden; /* Cắt góc ảnh */
+    animation: fadeIn 0.2s ease;
+}
+
+/* Ảnh Preview */
+.preview-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Icon File cho file không phải ảnh */
+.preview-file-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2px;
+}
+.preview-file-icon svg {
+    color: #6b7280;
+    width: 24px;
+    height: 24px;
+}
+.preview-file-ext {
+    font-size: 9px;
+    font-weight: 700;
+    color: #4b5563;
+    text-transform: uppercase;
+    margin-top: 2px;
+    max-width: 50px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Nút xóa (X) */
+.remove-preview {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 18px;
+    height: 18px;
+    background-color: rgba(239, 68, 68, 0.9); /* Đỏ */
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+    z-index: 10;
+    transition: transform 0.1s;
+}
+.remove-preview:hover {
+    background-color: #dc2626;
+    transform: scale(1.1);
+}
+
+/* --- MESSAGE FILE DISPLAY (TRONG TIN NHẮN) --- */
+.message-files {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+/* Ảnh trong tin nhắn */
+.msg-image {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    cursor: pointer;
+    display: block;
+}
+
+/* File đính kèm (dạng thẻ) */
+.msg-file-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background-color: #f3f4f6;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #374151;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+.msg-file-link:hover {
+    background-color: #e5e7eb;
+    border-color: #9ca3af;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+    .message-wrapper { width: 95%; padding: 0 0.5rem; gap: 0.8rem; }
+    .chat-input-container { padding: 0 0.5rem 1rem 0.5rem; }
+    .avatar-msg { width: 32px; height: 32px; }
+}
+
+.chat-scroll-area {
+    flex-grow: 1;
+    padding: 2rem 1rem; /* Padding 2 bên để không sát lề */
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; /* Khoảng cách giữa các tin nhắn */
+    scroll-behavior: smooth;
+    padding-bottom: 2rem;
+}
+
+/* --- MESSAGES --- */
+.message-wrapper {
+    display: flex;
+    gap: 12px;
+    max-width: 80%; /* Tin nhắn chỉ chiếm tối đa 80% màn hình */
+    width: fit-content; /* Độ rộng co giãn theo nội dung */
+    animation: fadeInMsg 0.3s ease;
+}
+
+@keyframes fadeInMsg {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- USER MESSAGE (Bên Phải) --- */
+.message-wrapper.user {
+    margin-left: auto; /* Đẩy sang phải */
+    flex-direction: row-reverse; /* Đảo ngược để Avatar nằm bên phải cùng */
+}
+
+/* --- AI MESSAGE (Bên Trái) --- */
+.message-wrapper.ai {
+    margin-right: auto; /* Đẩy sang trái (mặc định) */
+}
+
+/* AVATAR CHUNG */
+.avatar-msg {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 1px solid #e5e7eb;
+    background-color: #fff;
+}
+
+.avatar-msg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* MESSAGE CONTENT BOX */
+.message-wrapper {
+    display: flex;
+    gap: 12px;
+    
+    max-width: 60%;      /* 1. Không bao giờ chiếm quá 80% màn hình */
+    width: fit-content;  /* 2. Co lại vừa khít với nội dung text (nếu text ngắn) */
+    
+    margin-bottom: 1.6rem;
+    padding: 0; /* Bỏ padding thừa ở wrapper để canh lề chuẩn hơn */
+    box-sizing: border-box;
+    animation: fadeInMsg 0.3s ease;
+}
+
+/* --- TIN NHẮN CỦA AI (Căn trái) --- */
+.message-wrapper.ai {
+    margin-right: auto; /* Đẩy khối tin nhắn về bên trái */
+    margin-left: 20px;  /* Cách lề trái một chút cho thoáng */
+}
+
+.message-wrapper.ai .message-content {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    color: #374151;
+    border-top-left-radius: 4px; /* Bo góc vuông phía avatar */
+}
+
+/* --- TIN NHẮN CỦA USER (Căn phải) --- */
+.message-wrapper.user {
+    margin-left: auto; 
+    margin-right: 30px; 
+    flex-direction: row-reverse; 
+}
+
+.message-wrapper.user .message-content {
+    background-color: #e0f2fe; /* Màu xanh nhạt */
+    color: #0c4a6e;
+    border-top-right-radius: 4px; /* Bo góc vuông phía avatar */
+}
+
+/* --- NỘI DUNG BÊN TRONG --- */
+.message-content {
+    padding: 10px 16px;
+    border-radius: 16px; /* Bo tròn đều */
+    font-size: 0.95rem;
+    line-height: 1.5;
+    
+    /* Xử lý xuống dòng, tránh tràn text */
+    word-wrap: break-word; 
+    word-break: break-word; 
+    overflow-wrap: break-word;
+    
+    min-width: 0; /* Fix lỗi flexbox trên một số trình duyệt cũ */
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+@media (max-width: 768px) {
+    .message-wrapper {
+        max-width: 90%; /* Trên điện thoại cho phép rộng hơn chút */
+    }
+    .message-wrapper.ai { margin-left: 10px; }
+    .message-wrapper.user { margin-right: 10px; }
+}
+
+/* Tên AI */
+.ai-name {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #6b7280;
+    margin-bottom: 4px;
+}
+
+/* Ẩn tên User để gọn, hoặc thêm vào nếu muốn */
+.user-name {
+    display: none; 
+}
+
+.ai-modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 10000; /* Cao hơn sidebar */
+    display: none;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(2px);
+    animation: fadeIn 0.2s ease-out;
+}
+
+.ai-modal-overlay.show { display: flex; }
+
+.ai-modal {
+    background: white;
+    width: 360px;
+    max-width: 90%;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transform: scale(0.95);
+    animation: popIn 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes popIn {
+    to { transform: scale(1); }
+}
+
+.ai-modal h3 {
+    margin: 0 0 12px 0;
+    color: #1f2937;
+    font-size: 1.25rem;
+}
+
+.ai-modal p {
+    color: #6b7280;
+    margin-bottom: 24px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.btn-modal {
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    font-size: 0.9rem;
+    transition: 0.2s;
+}
+
+.btn-cancel {
+    background-color: #f3f4f6;
+    color: #374151;
+}
+.btn-cancel:hover { background-color: #e5e7eb; }
+
+.btn-confirm-delete {
+    background-color: #dc2626;
+    color: white;
+}
+.btn-confirm-delete:hover { background-color: #b91c1c; }
+
+.chat-file-preview {
+    display: flex;
+    gap: 12px;
+    padding: 10px 15px 5px 15px; /* Đẩy lên trên input box */
+    overflow-x: auto; /* Cho phép cuộn ngang nếu nhiều ảnh */
+    white-space: nowrap;
+}
+
+/* Thẻ card chứa ảnh preview */
+.preview-card {
+    position: relative;
+    width: 70px;  /* Kích thước vừa phải */
+    height: 70px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    background-color: #f9fafb;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+}
+
+.preview-card:hover {
+    border-color: #d1d5db;
+}
+
+/* Ảnh preview */
+.preview-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Icon cho file không phải ảnh */
+.preview-card-file {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background-color: #f3f4f6;
+}
+
+.preview-ext {
+    font-size: 8px;
+    color: #4b5563;
+    margin-top: 4px;
+    max-width: 90%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Nút Xóa (X) - Nổi lên góc */
+.preview-remove-btn {
+    position: absolute;
+    top: -8px; 
+    right: -8px;
+    width: 20px;
+    height: 20px;
+    background-color: #ef4444;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    transition: all 0.2s;
+    z-index: 100000;
+}
+.preview-remove-btn:hover {
+    background-color: #ef4444; /* Màu đỏ khi hover */
+    color: white;
+    transform: scale(1.1);
+    width: 12px;
+    height: 12px;
+    stroke-width: 3;
+}
+
+.preview-remove-btn:hover {
+    background-color: #dc2626;
+    transform: scale(1.15);
+}
+
+/* --- HÌNH ẢNH TRONG TIN NHẮN (MESSAGE IMAGES) --- */
+.msg-image-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px; /* Cách đoạn text một chút */
+}
+
+.msg-image-display {
+    max-width: 100%;
+    max-height: 300px; /* Giới hạn chiều cao để không chiếm hết màn hình */
+    border-radius: 12px; /* Bo góc đẹp */
+    border: 1px solid #e5e7eb;
+    object-fit: contain; /* Giữ tỷ lệ ảnh */
+    cursor: pointer;
+    background-color: #fff;
+    transition: opacity 0.2s;
+}
+.msg-image-display:hover {
+    opacity: 0.95;
+}
+
+/* Style cho danh sách file đính kèm (không phải ảnh) */
+.msg-file-list {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}

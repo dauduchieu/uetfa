@@ -1,0 +1,176 @@
+<div id="forum" data-page>
+    <div class="page-title-section">
+        What's new
+    </div>
+
+    <div class="content-layout">
+        
+        <div class="main-column">
+            
+            <div class="action-bar">
+                <div class="action-bar-pagination">
+                    <a href="#" class="page-item" data-class="disabled:isDisablePrev" data-on:click="backPage">
+                        Prev
+                    </a>
+                    
+                    <div data-for="paginationList" style="display: flex; margin: 0 5px;">
+                        <div class="page-wrapper">
+                            
+                            <a href="#" class="page-item" 
+                               data-show="!isDots" 
+                               data-text="val" 
+                               data-class="active:isActive"
+                               data-on:click="clickPageNumber">
+                            </a>
+            
+                            <span class="page-item page-dots" 
+                                  data-show="isDots" 
+                                  data-on:click="openGotoPopup">
+                                  ...
+                            </span>
+            
+                        </div>
+                    </div>
+                    
+                    <a href="#" class="page-item" data-class="disabled:isDisableNext" data-on:click="nextPage">
+                        Next
+                    </a>
+            
+                    <div class="pagination-popup" data-class="show:isShowGotoPopup">
+                        <div class="popup-header">Go to page</div>
+                        <div class="popup-body">
+                            <input type="number" class="popup-input" data-model="gotoInput" min="1">
+                            
+                            <button class="popup-btn-go" data-on:click="submitGotoPage">Go</button>
+                        </div>
+                        
+                        <div style="position: absolute; top: 5px; right: 8px; cursor: pointer; color: #999;" data-on:click="openGotoPopup">×</div>
+                    </div>
+                </div>
+
+                <div class="search-wrapper">
+                    <span class="search-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    </span>
+                    <input type="text" class="search-input" placeholder="Finding thread..." data-model="searchQuery" data-on:keydown="handleSearch">
+                </div>
+                
+                <a href="#" class="post-thread-btn" data-on:click="checkLoginAndPost">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                    </svg>
+                    Post thread...
+                </a>
+            </div>
+            
+            <div class="post-container-item">
+                <h2 class="latest-posts-list">Latest posts</h2>
+                
+                <div class="post-item-list-container" data-for="lastests">
+                    <div class="post-item">
+                        
+                        <div class="post-avatar-wrapper">
+                            <img class="post-avatar" data-bind:src="getUserAvt" alt="Avatar">
+                        </div>
+                        
+                        <div class="post-content">
+                            <a data-bind:href="getPostLink" class="post-title" data-text="title"></a>
+                            
+                            <div class="post-meta">
+                                <span style="font-weight: 600; color: #1f2937;" data-text="getUserFullname"></span> 
+                                · 
+                                <span data-text="getCreateTime"></span>
+                            </div>
+                        </div>
+
+                        <div class="post-stats">
+                            <div class="stat-statistics">
+                                <div>
+                                    <div class="stat-replies">Replies:</div>
+                                    <div class="stat-views">Views:</div>
+                                </div>
+                                <div class="stat-number">
+                                    <div class="stat-replies-number" data-text="comment_count">0</div>
+                                    <div class="stat-views-number" data-text="view_count">0</div>
+                                </div>  
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="post-items-footer"></div>
+            </div>
+
+            <div class="action-bar-pagination-footer">
+                <a href="#" class="page-item" data-class="disabled:isDisablePrev" data-on:click="backPage">
+                    Prev
+                </a>
+                
+                <div data-for="paginationList" style="display: flex; margin: 0 5px;">
+                    <div class="page-wrapper">
+                        
+                        <a href="#" class="page-item" 
+                           data-show="!isDots" 
+                           data-text="val" 
+                           data-class="active:isActive"
+                           data-on:click="clickPageNumber">
+                        </a>
+        
+                        <span class="page-item page-dots" 
+                              data-show="isDots" 
+                              data-on:click="openGotoPopup">
+                              ...
+                        </span>
+        
+                    </div>
+                </div>
+                
+                <a href="#" class="page-item" data-class="disabled:isDisableNext" data-on:click="nextPage">
+                    Next
+                </a>
+        
+                <div class="pagination-popup" data-class="show:isShowGotoPopup">
+                    <div class="popup-header">Go to page</div>
+                    <div class="popup-body">
+                        <input type="number" class="popup-input" data-model="gotoInput" min="1">
+                        
+                        <button class="popup-btn-go" data-on:click="submitGotoPage">Go</button>
+                    </div>
+                    
+                    <div style="position: absolute; top: 5px; right: 8px; cursor: pointer; color: #999;" data-on:click="openGotoPopup">×</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar-column">
+            <div class="trending-sidebar">
+                <div class="trending-content">Trending content</div>
+                
+                <div class="trending-item-list" data-for="trendings">
+                    <div class="trending-item">
+                        <div class="trending-item-title">
+                            <img class="trending-item-avatar" data-bind:src="getUserAvt">
+                            
+                            <div>
+                                <a data-bind:href="getPostLink" class="trending-title" data-text="title"></a>
+
+                                <p class="trending-meta">
+                                    <div class="trending-meta-text" id="trending-meta-text-one">
+                                        <span data-text="getUserFullname"></span> · <span data-text="getCreateTime"></span>
+                                    </div>
+                                    <div class="trending-meta-text">
+                                        Replies: <span data-text="comment_count"></span> 
+                                    </div>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>

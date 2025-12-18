@@ -1,0 +1,84 @@
+<div id="user-profile-page" class="profile-wrapper">
+    
+    <div class="profile-container">
+        <div class="profile-header">
+            <h2>Hồ sơ cá nhân</h2>
+            <p>Quản lý thông tin tài khoản và bảo mật</p>
+        </div>
+
+        <div class="profile-body">
+            
+            <div class="profile-sidebar">
+                <div class="avatar-upload-wrapper">
+                    <img data-bind:src="updAvatarPreview" class="profile-avatar-large" alt="Avatar">
+                    
+                    <label for="avatarInput" class="avatar-overlay">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                    </label>
+                    <input type="file" id="avatarInput" accept="image/*" style="display: none;" data-on:change="handleAvatarChange">
+                </div>
+                
+                <div class="profile-role-badge">
+                    <span data-text="currentRole">Member</span>
+                </div>
+            </div>
+
+            <div class="profile-content">
+                
+                <div class="form-group">
+                    <label>Họ và tên</label>
+                    <input type="text" data-model="updFullname" placeholder="Nhập họ tên...">
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="text" data-bind:value="currentEmail" disabled class="input-disabled">
+                </div>
+
+                <div class="form-group">
+                    <label>Tên đăng nhập (Username)</label>
+                    
+                    <div data-show="isUsernameEditable">
+                        <input type="text" data-model="updUsername" placeholder="Đặt tên đăng nhập (chỉ một lần duy nhất)..." class="input-highlight">
+                        <small class="hint-text">Lưu ý: Bạn chỉ được đặt username <b>một lần duy nhất</b>.</small>
+                    </div>
+
+                    <div data-show="isUsernameFixed">
+                        <input type="text" data-bind:value="updUsername" disabled class="input-disabled">
+                        <small class="hint-text locked">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            Username không thể thay đổi.
+                        </small>
+                    </div>
+                </div>
+
+                <hr class="divider">
+
+                <div class="password-section">
+                    <h3>Đổi mật khẩu</h3>
+                    <p class="sub-text">Bỏ trống nếu không muốn thay đổi.</p>
+                    
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label>Mật khẩu cũ</label>
+                            <input type="password" class="change-password" data-model="updOldPass" placeholder="••••••">
+                        </div>
+                        <div class="form-group half">
+                            <label>Mật khẩu mới</label>
+                            <input type="password" class="change-password" data-model="updNewPass" placeholder="••••••">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions-footer">
+                    <button class="btn-cancel" data-on:click="cancelUpdate">Quay lại</button>
+                    <button class="btn-save" data-on:click="updateProfile">
+                        <span data-show="isUpdating">Đang lưu...</span>
+                        <span data-show="!isUpdating">Lưu thay đổi</span>
+                    </button>
+                </div> 
+
+            </div>
+        </div>
+    </div>
+</div>

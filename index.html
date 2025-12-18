@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UET FA</title>
+    <link rel="icon" href="./assets/dha_avatar.png" type="image/x-icon">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/forum.css">
+    <link rel="stylesheet" href="css/post.css">
+    <link rel="stylesheet" href="css/post_thread.css">
+    <link rel="stylesheet" href="css/ai_assistant.css">
+    <link rel="stylesheet" href="css/user_profile.css">
+    <link rel="stylesheet" href="css/user_manager.css">
+    <link rel="stylesheet" href="css/rag_manager.css">
+    <style>
+        .auth-modal {
+            display: none; /* Mặc định ẩn */
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+        
+        .auth-modal.show {
+            display: flex !important;
+        }
+
+        .auth-modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 400px;
+            max-width: 90%;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 10px; right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="root">
+        
+        <header class="main-header">
+            <div class="header-container">
+                <div class="header-logo">
+                    <a href="#/forum" class="header-logo-link">UET <span style="color: white;">FA</span></a>
+                </div>
+
+                <div class="header-nav">
+                    <div class="header-nav-button">
+                        <a href="#/forum" class="nav-link" data-class="active:isForumPage">Latest Posts</a>
+                        
+                        <a href="#" class="nav-link" data-class="active:isAssistantPage" data-on:click="checkLoginAndNavToAssistant">
+                            AI Assistant
+                        </a>
+                    
+                        <a href="#/admin/users" class="nav-link" data-show="isAdmin" data-class="active:isUserManagerPage">
+                            User Manager
+                        </a>
+                        
+                        <a href="#/admin/rag" class="nav-link" data-show="isAdmin" data-class="active:isRagManagerPage">
+                            RAG Manager
+                        </a>
+                    </div>
+
+                    <div class="auth-buttons">
+    
+                        <div data-show="notLoggedIn" class="auth-buttons-group" style="display: flex;">
+                            <a href="#" data-on:click="openLogin" class="auth-button-login">Log in</a>
+                            <a href="#" data-on:click="openRegister" class="auth-button-register">Register</a>
+                        </div>
+                    
+                        <div data-show="isLoggedIn" class="user-menu-container" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                            <a href="#/profile" class="user-menu-avatar" style="display: flex; align-items: center; gap: 8px; text-decoration: none;">
+                                <img data-bind:src="userAvatar" class="header-avatar" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;">
+                                <span class="header-username" data-text="userFullname" style="font-weight: 600; color: white;"></span>
+                            </a>
+                            
+                            <a href="#" data-on:click="logout" class="user-menu-logout">
+                                Logout
+                            </a>
+                        </div>
+                    
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="page-bar"></div>
+        <main id="view" class="main-content">
+            <div class="loading-container">
+                <div class="loading-spinner"></div>
+            </div>
+        </main>
+
+        <div class="auth-modal" data-class="show:isShowAuthPopup">
+            <div class="auth-modal-content">
+                <span class="close-modal" data-on:click="closeAuthPopup">&times;</span>
+                
+                <h2 data-show="isLoginMode">Đăng nhập</h2>
+                <h2 data-show="isRegisterMode">Đăng ký tài khoản</h2>
+
+                <div data-show="isLoginMode">
+                    <div class="auth-form-group">
+                        <label>Tên đăng nhập hoặc Email</label>
+                        <input type="text" data-model="loginUser" placeholder="Nhập tên đăng nhập...">
+                    </div>
+                    <div class="auth-form-group">
+                        <label>Mật khẩu</label>
+                        <input type="password" data-model="loginPass" placeholder="Nhập mật khẩu...">
+                    </div>
+                    
+                    <div class="error-alert" data-show="authError">
+                        <span data-text="authError"></span>
+                    </div>
+
+                    <button class="btn-submit" data-on:click="login">Đăng nhập</button>
+                    
+                    <button class="btn-submit" style="background: white; color: #333; border: 1px solid #ccc; margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 10px;" data-on:click="loginByGoogle">
+                        <img src="./assets/google_logo.png" width="18">
+                        Đăng nhập bằng Google
+                    </button>
+
+                    <div class="form-footer">
+                        Chưa có tài khoản? <a href="#" data-on:click="switchToRegister">Đăng ký ngay</a>
+                    </div>
+                </div>
+
+                <div data-show="isRegisterMode">
+                    <div class="auth-form-group">
+                        <label>Tên đăng nhập</label>
+                        <input type="text" data-model="regUser" placeholder="Chọn tên đăng nhập...">
+                    </div>
+                    <div class="auth-form-group">
+                        <label>Họ và tên</label>
+                        <input type="text" data-model="regFullname" placeholder="Tên hiển thị...">
+                    </div>
+                    <div class="auth-form-group">
+                        <label>Email</label>
+                        <input type="email" data-model="regEmail" placeholder="Email...">
+                    </div>
+                    <div class="auth-form-group">
+                        <label>Mật khẩu</label>
+                        <input type="password" data-model="regPass" placeholder="Mật khẩu...">
+                    </div>
+
+                    <div class="error-alert" data-show="authError">
+                        <span data-text="authError"></span>
+                    </div>
+
+                    <button class="btn-submit register" data-on:click="register">Đăng ký</button>
+
+                    <div class="form-footer">
+                        Đã có tài khoản? <a href="#" data-on:click="switchToLogin">Đăng nhập</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="toast-container">
+            <div data-for="toasts" style="display: flex; flex-direction: column; gap: 10px;">
+                
+                <div class="toast-item">
+                    
+                    <div class="toast-icon success" data-show="isSuccess">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+        
+                    <div class="toast-icon error" data-show="isError">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                    </div>
+        
+                    <div class="toast-icon info" data-show="isInfo">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    </div>
+        
+                    <div class="toast-content">
+                        <div class="toast-title" data-text="title">Title</div>
+                        <div class="toast-message" data-text="message">Message content</div>
+                    </div>
+        
+                    <div class="toast-close" data-on:click="removeToast">&times;</div>
+                </div>
+        
+            </div>
+        </div>  
+    </div>
+
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="mini-csr.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/forum.js"></script>
+    <script src="js/home.js"></script>
+    <script src="js/post.js"></script>
+    <script src="js/create_post.js"></script>
+    <script src="js/ai_assistant.js"></script>
+    <script src="js/user_profile.js"></script>
+    <script src="js/user_manager.js"></script>
+    <script src="js/rag_manager.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<div class="rm_container">
+    <div class="rm-header">
+        <div class="rm-title">
+            <h1>Quản lý tài liệu (RAG)</h1>
+            <p>Tải lên và quản lý các tài liệu vector database</p>
+        </div>
+        <button class="btn-primary" data-on:click="openUploadModal">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+            Upload tài liệu
+        </button>
+    </div>
+
+    <div class="rm-table-wrapper">
+        <table class="rm-table">
+            <thead>
+                <tr>
+                    <th style="width: 80px;">ID</th>
+                    <th>Tên file</th>
+                    <th>Người tải lên (ID)</th>
+                    <th>Ngày tạo</th>
+                    <th style="width: 100px;">Hành động</th>
+                </tr>
+            </thead>
+            <tbody data-for="documents">
+                <tr>
+                    <td><span class="id-badge" data-text="document_id"></span></td>
+                    <td>
+                        <div class="file-cell">
+                            <span class="file-name" data-text="file_name"></span>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="user-badge" data-text="user_id"></span>
+                    </td>
+                    <td data-text="formattedDate"></td>
+                    <td>
+                        <button class="btn-icon delete" data-on:click="openDeleteModal" title="Xóa tài liệu">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div data-show="isLoading" class="table-loading">
+            <div class="loading-spinner sm"></div>
+        </div>
+        
+        <div data-show="isEmpty" class="table-empty">
+            Chưa có tài liệu nào trong hệ thống.
+        </div>
+    </div>
+
+    <div class="rm-modal-overlay" data-class="show:isShowUploadModal">
+        <div class="rm-modal">
+            <div class="rm-modal-header">
+                <h2>Upload tài liệu mới</h2>
+                <button class="close-btn" data-on:click="closeUploadModal">&times;</button>
+            </div>
+            
+            <div class="rm-modal-body">
+                <div class="upload-area">
+                    <input type="file" id="ragFileInput" multiple data-on:change="handleFileSelect" style="display: none;">
+                    <label for="ragFileInput" class="upload-label">
+                        <svg width="40" height="40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                        <span class="upload-text">Click để chọn file hoặc kéo thả vào đây</span>
+                        <span class="upload-hint">(Hỗ trợ PDF, DOCX, TXT. Tối đa 5MB/file)</span>
+                    </label>
+                </div>
+
+                <div class="selected-files-list" data-show="hasSelectedFiles">
+                    <h4>File đã chọn (<span data-text="selectedFilesCount"></span>)</h4>
+                    <ul data-for="uploadFileList">
+                        <li class="selected-file-item">
+                            <span data-text="name"></span>
+                            <span class="file-size" data-text="sizeStr"></span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="error-msg" data-show="formError" data-text="formError"></div>
+            </div>
+
+            <div class="rm-modal-footer">
+                <button class="btn-secondary" data-on:click="closeUploadModal">Hủy</button>
+                
+                <button class="btn-primary" data-on:click="submitUpload" data-class="disabled:isUploading">
+                    
+                    <span data-show="isNotUploading">Upload ngay</span>
+                    
+                    <span data-show="isUploading">Đang tải lên...</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="rm-modal-overlay" data-class="show:isShowDeleteModal">
+        <div class="rm-modal" style="width: 400px;">
+            <div class="rm-modal-header" style="border-bottom: none; padding-bottom: 0;">
+                <h2 style="color: #dc2626;">Xác nhận xóa</h2>
+            </div>
+            <div class="rm-modal-body" style="text-align: center; padding-top: 0;">
+                <p style="color: #4b5563; margin-bottom: 20px;">
+                    Bạn có chắc chắn muốn xóa tài liệu <br>
+                    <b data-text="deleteFileName"></b>?
+                    <br><span style="font-size: 0.9em; color: #dc2626;">Hành động này sẽ xóa vector embedding tương ứng.</span>
+                </p>
+                <div class="error-msg" data-show="deleteError" data-text="deleteError"></div>
+            </div>
+            <div class="rm-modal-footer" style="justify-content: center;">
+                <button class="btn-secondary" data-on:click="closeDeleteModal">Hủy bỏ</button>
+                <button class="btn-delete" data-on:click="confirmDelete">Xóa vĩnh viễn</button>
+            </div>
+        </div>
+    </div>
+</div>

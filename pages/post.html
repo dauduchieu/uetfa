@@ -1,0 +1,212 @@
+<div id="post" data-page>
+
+    <div class="thread-header-wrapper">
+        <h1 class="thread-title" data-text="getTitle">Loading...</h1>
+        <div class="thread-meta">
+            <span>👤 <span data-text="getUserFullname"></span></span>
+            <span>🕒 <span data-text="getPostCreateTime"></span></span>
+        </div>
+    </div>
+
+    <div class="thread-action-bar">
+        <div class="pagination-bar">
+            <div class="pagination-container">
+                <a href="#" class="page-item" data-class="disabled:isDisablePrev" data-on:click="backCommentPage">Prev</a>
+                <div data-for="paginationList" style="display: flex; gap: 5px;">
+                    <div class="page-wrapper">
+                        <a href="#" class="page-item" data-show="!isDots" data-text="val" data-class="active:isActive" data-on:click="clickPageNumber"></a>
+                        <span class="page-item page-dots" data-show="isDots" data-on:click="openGotoPopup">...</span>
+                    </div>
+                </div>
+                <a href="#" class="page-item" data-class="disabled:isDisableNext" data-on:click="nextCommentPage">Next</a>
+                
+                <div class="pagination-popup" data-class="show:isShowGotoPopup">
+                    <div class="popup-header">Go to page</div>
+                    <div class="popup-body">
+                        <input type="number" class="popup-input" data-model="gotoInput" min="1">
+                        <button class="popup-btn-go" data-on:click="submitGotoPage">Go</button>
+                    </div>
+                    <div style="position: absolute; top: 5px; right: 8px; cursor: pointer; color: #999;" data-on:click="openGotoPopup">×</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="thread-messages">
+
+        <div class="message-block">
+            <div class="message-user-column">
+                <img class="user-avatar-large" data-bind:src="getUserAvatarLink">
+                <a href="#" class="user-name-link" data-text="getUserFullname"></a>
+                <div class="user-title" data-text="getUsername"></div>
+                <div class="user-title" style="margin-top:5px; color: green; font-weight:bold;">Author</div>
+            </div>
+
+            <div class="message-content-column">
+                <div class="message-header">
+                    <span class="message-date" data-text="getPostCreateTime"></span>
+                    <div class="message-tags">
+                        <span class="tag-new">#Thread</span>
+                    </div>
+                </div>
+
+                <div class="message-body">
+                    <div data-text="getContent" style="white-space: pre-wrap;"></div>
+                    
+                    <div data-for="getFiles" style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+                        <div class="file-item-wrapper">
+                            <img data-show="isImageFile" data-bind:src="getSrc" class="post-image-preview">
+                            <video data-show="isVideoFile" controls data-bind:src="getSrc" class="post-video-preview"></video>
+                            <a data-show="isOtherFile" data-bind:href="getSrc" target="_blank" class="file-attachment">
+                                <div class="file-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></svg>
+                                </div>
+                                <div class="file-info">
+                                    <span class="file-name" data-text="getFileName">file</span>
+                                    <span class="file-action">Nhấn để xem</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="message-footer">
+                    <div class="message-actions">
+                        <a href="#" class="action-link" data-show="canDeleteMainPost" data-on:click="reqDeletePost" style="color: #ef4444;">
+                            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                            Delete
+                        </a>
+                        
+                        <a href="#" class="action-link" data-on:click="replyMainPost" style="color: #f97316;">
+                            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path></svg>
+                            Reply Thread
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div data-for="comments">
+            <div class="message-block">
+                
+                <div class="message-user-column">
+                    <img class="user-avatar-large" data-bind:src="getCommentUserAvatarLink">
+                    <a href="#" class="user-name-link" data-text="getCommentUserFullname"></a>
+                    <div class="user-title" data-text="getCommentUsername"></div>
+                </div>
+
+                <div class="message-content-column">
+                    <div class="message-header">
+                        <span class="message-date" data-text="getCommentTime"></span>
+                        <span>#Comment</span>
+                    </div>
+
+                    <div class="message-body">
+                        <div class="bbCodeBlock" data-show="isHasParent">
+                            <div class="bbCodeBlock-title">
+                                <span data-text="getCommentParentUsername"></span> said:
+                                <span style="float: right;">↑</span>
+                            </div>
+                            <div class="bbCodeBlock-content">
+                                <span data-text="getParentCommentContent"></span>
+                            </div>
+                        </div>
+
+                        <div data-text="getCommentContent" style="white-space: pre-wrap;"></div>
+
+                        <div data-for="getCommentFiles" style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap;">
+                            <div class="file-item-wrapper">
+                                <img data-show="isImageFile" data-bind:src="getSrc" style="max-height: 150px; border: 1px solid #eee; border-radius: 4px;">
+                                <video data-show="isVideoFile" controls data-bind:src="getSrc" style="max-height: 150px; border: 1px solid #eee; border-radius: 4px;"></video>
+                                <a data-show="isOtherFile" data-bind:href="getSrc" target="_blank" style="display: flex; align-items: center; gap: 5px; padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px; background: #f9f9f9; text-decoration: none; color: #333; font-size: 0.9em;">
+                                    <span data-text="getFileName">File</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="message-footer">
+                        <div class="message-actions">
+                            <a href="#" class="action-link" data-show="canDeleteComment" data-on:click="reqDeleteComment" style="color: #ef4444;">
+                                <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                Delete
+                            </a>
+
+                            <a href="#" class="action-link" data-on:click="replyPost" style="color: #f97316;">
+                                <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path></svg>
+                                Reply
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="message-block" style="border: 2px solid #3b82f6;" data-show="isLoggedIn">
+        <div class="message-user-column">
+             <div class="user-title" style="font-weight: bold;">Posting as</div>
+             <div class="user-name-link" style="margin-top: 5px;">You</div>
+        </div>
+        
+        <div class="message-content-column">
+            <div class="message-body">
+                <div data-show="isReply" style="margin-bottom: 10px; padding: 8px 12px; background: #fff4e6; border-left: 3px solid #f97316; font-size: 0.9em; border-radius: 4px; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <span style="color: #666;">Replying to:</span> 
+                        <b style="color: #1f2937;">@<span data-text="getReplyCommentUsername"></span></b>
+                        <div style="font-size: 0.85em; color: #888; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 300px;" data-text="getReplyCommentContent"></div>
+                    </div>
+                    <button data-on:click="cancelReply" style="border: none; background: none; cursor: pointer; color: #dc2626; font-weight: bold; font-size: 0.85em;">[Cancel]</button>
+                </div>
+    
+                <textarea data-model="inpComment" rows="4" style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 4px;" placeholder="Write your reply..."></textarea>
+                
+                <div data-show="hasInpFiles" style="margin-top: 10px; padding: 10px; border: 1px dashed #ccc; border-radius: 4px; background: #f9fafb;">
+                    <small style="color: #666; font-weight: bold;">Files selected:</small>
+                    <div data-for="inpFilePreviews" style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 5px;">
+                        <div class="preview-item" style="position: relative; display: inline-block;">
+                            <img data-show="isImage" data-bind:src="url" style="height: 60px; width: 60px; object-fit: cover; border: 1px solid #ddd; border-radius: 4px;">
+                            <div data-show="isOther" style="height: 60px; width: 60px; border: 1px solid #ddd; border-radius: 4px; background: #eee; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path></svg>
+                                <span style="font-size: 9px; color: #666; margin-top: 2px; max-width: 50px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;" data-text="name">File</span>
+                            </div>
+                            <span class="remove-file-btn" data-on:click="removeCommentFile" style="position: absolute; top: -8px; right: -8px; width: 20px; height: 20px; background: red; color: white; border-radius: 50%; text-align: center; line-height: 18px; cursor: pointer; font-weight: bold; font-size: 14px;">&times;</span>
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-top: 10px;">
+                    <input type="file" multiple data-on:change="onInputFile">
+                </div>
+            </div>
+            
+            <div class="message-footer" style="justify-content: flex-end;">
+                <button data-on:click="comment" class="btn-primary" style="padding: 5px 20px;">Post Reply</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="auth-modal" data-class="show:isShowDeletePopup">
+        <div class="auth-modal-content delete-confirmation">
+            
+            <div class="delete-icon-wrapper">
+                <svg width="40" height="40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+            </div>
+
+            <h2>Xác nhận xóa</h2>
+            
+            <p>
+                Bạn có chắc chắn muốn xóa <span data-text="deleteObjectText" class="highlight-text"></span> này không?
+                <br>Hành động này <b>không thể hoàn tác</b>.
+            </p>
+            
+            <div class="delete-actions">
+                <button class="btn-secondary" data-on:click="closeDeletePopup">Hủy bỏ</button>
+                <button class="btn-delete" data-on:click="confirmDelete">Xóa ngay</button>
+            </div>
+        </div>
+    </div>
+
+</div>

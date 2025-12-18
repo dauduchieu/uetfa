@@ -1,0 +1,80 @@
+/* Căn giữa form ra giữa màn hình cho dễ nhìn */
+.home {
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+}
+
+/* Áp dụng cho cả form Login và Register */
+.home .login {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 250px; /* Tăng lên xíu cho đỡ chật */
+    border: 1px solid #ccc; /* Thêm cái viền nhẹ */
+    padding: 20px;
+    border-radius: 8px;
+    background-color: #fff;
+}
+
+.home .login h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.home .login label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #555;
+}
+
+.home .login input {
+    padding: 6px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+}
+
+/* Button Style theo ý bạn */
+.home .login button {
+    width: 100%; /* Để full width cho đẹp, hoặc để fit-content như bạn muốn */
+    padding: 8px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Quan trọng: để icon và chữ thẳng hàng */
+    gap: 8px;
+    border: 1px solid #999;
+    border-radius: 4px;
+    background-color: #f0f0f0;
+    margin-top: 5px;
+}
+
+.home .login button:hover {
+    background-color: #e0e0e0;
+}
+
+.home .login button img {
+    height: 15px;
+}
+
+/* Link chuyển đổi (Switch) */
+.switch-btn {
+    background: none !important;
+    border: none !important;
+    color: blue;
+    text-decoration: underline;
+    font-size: 12px;
+    width: fit-content !important;
+    margin: 0 auto; /* Căn giữa */
+}
+
+/* THÊM MỚI: Style cho dòng thông báo lỗi */
+.error-message {
+    color: #e74c3c;
+    font-size: 12px;
+    text-align: center;
+    margin: 5px 0;
+    min-height: 15px; /* Giữ chỗ để không bị giật layout */
+    font-weight: bold;
+}

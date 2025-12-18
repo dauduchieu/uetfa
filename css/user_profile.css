@@ -1,0 +1,181 @@
+/* css/user_profile.css */
+.profile-wrapper {
+    padding: 40px 20px;
+    min-height: calc(100vh - 60px);
+    display: flex;
+    justify-content: center;
+}
+
+.profile-container {
+    background: #f3f4f6;
+    width: 900px;
+    max-width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-header {
+    padding: 25px 30px;
+    border-bottom: 1px solid #e5e7eb;
+    background: #f9fafb;
+}
+
+.profile-header h2 { margin: 0; color: #111827; font-size: 1.5rem; }
+.profile-header p { margin: 5px 0 0; color: #6b7280; font-size: 0.9rem; }
+
+.profile-body {
+    display: flex;
+    padding: 30px;
+    gap: 40px;
+}
+
+/* Sidebar Avatar */
+.profile-sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-right: 1px solid #e5e7eb;
+    padding-right: 30px;
+}
+
+.avatar-upload-wrapper {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin-bottom: 15px;
+}
+
+.profile-avatar-large {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #e5e7eb;
+}
+
+.avatar-overlay {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    background: #3b82f6;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 3px solid white;
+    transition: all 0.2s;
+}
+
+.avatar-overlay:hover {
+    background: #2563eb;
+    transform: scale(1.1);
+}
+
+.profile-role-badge span {
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 5px 15px;
+    border-radius: 99px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* Form Content */
+.profile-content {
+    flex-grow: 1;
+}
+
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; margin-bottom: 8px; font-weight: 500; color: #374151; }
+.form-group input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+}
+.form-group input:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+
+.input-disabled {
+    background-color: #f3f4f6;
+    color: #6b7280;
+    cursor: not-allowed;
+    border-color: #e5e7eb;
+}
+
+.input-highlight {
+    border-color: #3b82f6;
+    background-color: #eff6ff;
+}
+
+.change-password::placeholder {
+    opacity: 0.7;
+}
+
+.hint-text { font-size: 0.85rem; color: #6b7280; margin-top: 5px; display: block; }
+.hint-text.locked { color: #9ca3af; display: flex; align-items: center; gap: 4px; }
+
+.divider { border: 0; border-top: 1px dashed #e5e7eb; margin: 10px 0; }
+
+.password-section h3 { font-size: 1.1rem; margin: 0 0 5px; color: #111827; }
+.sub-text { font-size: 0.85rem; color: #6b7280; margin-bottom: 15px; }
+
+.form-row { display: flex; gap: 20px; }
+.form-group.half { flex: 1; }
+
+/* Buttons */
+.form-actions-footer {
+    margin-top: 30px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+.btn-cancel {
+    padding: 10px 20px;
+    background: white;
+    border: 1px solid #d1d5db;
+    color: #374151;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+}
+.btn-save {
+    padding: 10px 25px;
+    background: #183254;
+    border: none;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+.btn-save:hover { background: #2c4c74; }
+
+/* Alert */
+.alert-box {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    display: none;
+}
+.alert-box.error { background: #fee2e2; color: #dc2626; display: block; }
+.alert-box.success { background: #d1fae5; color: #059669; display: block; }
+
+@media (max-width: 768px) {
+    .profile-body { flex-direction: column; }
+    .profile-sidebar { width: 100%; border-right: none; border-bottom: 1px solid #e5e7eb; padding-bottom: 20px; margin-bottom: 20px; padding-right: 0; }
+    .form-row { flex-direction: column; gap: 0; }
+}
